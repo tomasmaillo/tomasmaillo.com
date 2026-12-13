@@ -39,7 +39,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://github.com/tomasmaillo/newsletter"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Launched my first newsletter
       </a>
     ),
@@ -54,7 +54,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://github.com/tomasmaillo/UCASsearch"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Scraped all of UCAS and built a tool to help me find which university I
         wanted to apply to
       </a>
@@ -70,7 +70,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://github.com/norbeyandresg/hades/commit/6588bf25d87c82d4fd1527ab8e8cd125e88760c4"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Contributed to an open-source project for the first time
       </a>
     ),
@@ -115,7 +115,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://github.com/tomasmaillo/temperature-blankets"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Made a 3D visualisation of how temperatures have increased over the
         years
       </a>
@@ -264,7 +264,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://devpost.com/software/promotions-of-men-and-women-in-the-modern-workplace"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           Gender Bias in Promotions
         </a>{' '}
         at Ada Hack 2022
@@ -288,7 +288,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://comp-soc.com/team/"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Joined CompSoc as third-year representative
       </a>
     ),
@@ -299,7 +299,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://comp-soc.com/team/"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Returned to CompSoc as fourth-year representative
       </a>
     ),
@@ -316,7 +316,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://devpost.com/software/ark-ademic"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           ARK-ademic
         </a>{' '}
         at IC Hack 2024
@@ -331,7 +331,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://devpost.com/software/notevec"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           NoteVec
         </a>{' '}
         at Hack The Burgh 2024
@@ -375,7 +375,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://comp-soc.com"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           new website for CompSoc
         </a>{' '}
         with{' '}
@@ -410,7 +410,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://devpost.com/software/blockdraw"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           BlockDraw
         </a>{' '}
         at IC Hack 2025
@@ -424,7 +424,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
       <a
         href="https://www.research.ed.ac.uk/en/publications/enhancing-peer-feedback-quality-in-marked/"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener">
         Presented my MarkEd research at the University Learning &amp; Teaching
         Conference
       </a>
@@ -438,7 +438,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://devpost.com/software/sosbridge"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           SOSBridge
         </a>{' '}
         at the ElevenLabs × London Founder House Hack
@@ -453,7 +453,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://x.com/stripe/status/2049621560743608481"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           Saw my Stripe Treasury work presented onstage at Stripe Sessions
         </a>{' '}
         2026
@@ -469,7 +469,7 @@ export const ALL_ANNOTATIONS: TimelineAnnotation[] = [
         <a
           href="https://x.com/tomascodes/status/2098538614304981453"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener">
           Apple event watch party at a cinema in central London
         </a>{' '}
         with{' '}
