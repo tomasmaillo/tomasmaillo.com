@@ -70,8 +70,8 @@ export default function TestSets() {
             {[0, 1, 2, 3, 4, 5].map(i => (
               <g key={i}>
                 <path d={`M0 ${y(i)}H360`} className={s.rule} />
-                <text x="-12" y={y(i) + 5} textAnchor="end">{i}</text>
-                <text x={x(i)} y="181" textAnchor="middle">{total - 5 + i}</text>
+                <text x="-12" y={y(i)} dy=".35em" textAnchor="end">{i}</text>
+                <text x={x(i)} y="150" dy="1.5em" textAnchor="middle">{total - 5 + i}</text>
               </g>
             ))}
             <path d={`M${x(index)} 0V150`} stroke="var(--bar)" strokeDasharray="3 4" />

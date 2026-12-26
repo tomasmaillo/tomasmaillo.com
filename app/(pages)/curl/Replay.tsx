@@ -119,14 +119,14 @@ export default function Replay() {
             <Plot viewBox="0 0 360 144" aria-hidden="true">
               {[30, 80, 130, 180].map(deg => (
                 <g key={deg}>
-                  <text x="-9" y={y(deg) + 4} textAnchor="end">{deg}°</text>
+                  <text x="0" dx="-.45em" y={y(deg)} dy=".35em" textAnchor="end">{deg}°</text>
                   <path d={`M0 ${y(deg)}h360`} stroke="var(--line)" />
                 </g>
               ))}
               {completed.map(f => (
                 <path key={f} d={`M${x(f)} 144V0`} className={s.boundary} strokeDasharray="2 4" />
               ))}
-              {[0, 4, 8, 12, 16].map(t => <text key={t} x={x(t * fps)} y="166" textAnchor="middle">{t}s</text>)}
+              {[0, 4, 8, 12, 16].map(t => <text key={t} x={x(t * fps)} y="144" dy="1.45em" textAnchor="middle">{t}s</text>)}
               <defs>
                 <clipPath id={clipId}><rect width={x(frame)} height="144" /></clipPath>
               </defs>

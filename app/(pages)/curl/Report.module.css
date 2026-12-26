@@ -133,9 +133,13 @@
   border: none;
 }
 @media (max-width: 540px) {
-  .player { grid-template-columns: 1fr; gap: 12px; }
-  .film { width: min(68%, 210px); justify-self: center; }
-  .chart { margin: 16px 8px 20px 44px; }
+  .player { column-gap: 10px; }
+  .chart { margin: 16px 6px 26px 40px; }
+  .chart circle { r: .24em; }
+  .chart path { vector-effect: non-scaling-stroke; }
+  .angle { font-size: 11px; margin-top: -5px; }
+  .arm polyline { stroke-width: 6; }
+  .arm circle { r: 13px; }
 }
 
 .window, .flow, .cell {
@@ -283,7 +287,9 @@
 .outcomes .readout span:nth-child(2) { color: var(--strong); margin-left: auto; }
 .outcomes .readout span:last-child { color: var(--marker); }
 @media (max-width: 600px) {
-  .comparison { grid-template-columns: 1fr; gap: 16px; }
-  .comparison > svg { width: 148px; justify-self: center; }
-  .outcomes .readout { gap: 6px; }
+  .comparison { grid-template-columns: 31% minmax(0, 1fr); gap: 12px; margin-bottom: 10px; }
+  .outcomes { display: contents; }
+  .outcomes .readout { grid-area: 1 / 1 / 2 / -1; margin: 0; gap: 8px; }
+  .outcomes svg { overflow: visible; }
+  .comparison > svg polyline { vector-effect: non-scaling-stroke; }
 }
