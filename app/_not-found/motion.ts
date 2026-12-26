@@ -107,21 +107,6 @@ export function moveObjects(
     if (hit) show(hit)
     else if (hovered) leave()
 
-    // Only a brisk sweep off a piece nudges it. Hovering to read leaves it still.
-    const { movementX: dx, movementY: dy } = event
-    const speed = Math.hypot(dx, dy)
-    if (
-      hovered &&
-      hovered !== hit &&
-      !reduced.matches &&
-      speed > 12 &&
-      speed < 100
-    ) {
-      const { body } = hovered
-      velocity.set(dx, -dy, 0).multiplyScalar(0.055).clampLength(0, 2.8)
-      body.applyImpulse(velocity.multiplyScalar(body.mass()), true)
-      wake()
-    }
     hovered = hit
   }
 

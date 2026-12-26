@@ -23,7 +23,7 @@ export const arrangement = [
   ['screwdriver', 781, 158, 134, 35, 'Building Raster 01, my LED display.', 'now'],
   ['flower', 697, 277, 63, 5, 'The flower animation on my Raster screen.', 'now'],
   ['spring', 770, 277, 73, 94, 'I postponed an interview and got a spring week instead.', 'internships-102'],
-  ['cursor', 849, 178, 104, -2, 'Cursor, one of my favourite coding tools.', 'what-i-use'],
+  ['cursor', 849, 178, 104, -2, 'I’ve been redesigning this site since 2017.', 'about-this-website'],
   ['globe', 847, 276, 68, -12, 'I built BTCGlobe to show Bitcoin transactions in 3D.', 'timeline'],
   ['orb', 910, 278, 42, 0, 'One of the first shapes I raytraced.', 'raytracer'],
   ['mKey', 845, 363, 77, -8, 'M for Maillo.', 'about-this-website'],
