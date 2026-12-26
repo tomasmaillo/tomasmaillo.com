@@ -2,7 +2,11 @@ import BackLink from '@/components/BackLink'
 import Definitions from '@/components/Definitions'
 import Avatar, { Person } from '@/components/ui/avatar'
 import Image from 'next/image'
-import SyncedVideos from '@/components/SyncedVideos'
+import Replay from './Replay'
+import TestSets from './TestSets'
+import Architecture from './Architecture'
+import { PoseGrid, Smoothing } from './Signals'
+import { Distribution, DurationChange, Results } from './Figures'
 import Spacing from '@/components/Spacing'
 import Latex from '@/components/Latex'
 import 'katex/dist/katex.min.css';
@@ -14,93 +18,109 @@ export const metadata = {
   description: 'Towards Safer Strength Training with Deep Learning for Rep Failure Prediction',
 }
 
-<BackLink />
-<Spacing lines={2} />
+<div className="-mt-20 md:mt-0"><BackLink /></div>
+<Spacing lines={2} className="hidden md:block" />
 
 
-<PostTitle Icon={CurlIcon}>Paper: Deep Learning for Safer Strength Training</PostTitle>
-
-*Towards Safer Strength Training with Deep Learning for Rep Failure Prediction*
+<PostTitle Icon={CurlIcon}>Deep Learning for Safer Strength Training</PostTitle>
 
 **TL;DR**: Alongside <Avatar person={Person.CaterinaMammola} />, we explored whether strength training could be made safer. We show that a deep learning model can predict, with reasonable accuracy, when a <Definitions text="rep" helperText="(a single repetition of an exercise like a squat or push-up)" /> in a biceps curl <Definitions text="set" helperText="(a group of consecutive repetitions performed without rest)" /> is likely to reach <Definitions text="failure" helperText=", the point at which a muscle can no longer sustain the load and another rep is no longer possible" />. This approach could be extended to exercises where muscular failure is riskier, helping reduce injury during unsupervised workouts.
 
+<Replay />
+
 In exercises like the bench press, reaching failure without a spotter can be dangerous. A system that can recognise the final safe rep could make solo strength training safer, and in lower-risk settings it could also push people to train harder by showing that they still have reps in reserve.
 
-We created a novel dataset of over 3,200 biceps curl reps performed to failure and trained a Hierarchical LSTM that outperforms a linear baseline by nearly 30% at identifying the final safe rep. The model analyses joint motion patterns such as range of motion and velocity across reps, inspired by Remaining Useful Life (RUL) prediction from engineering.
+We created a novel dataset of over 3,200 biceps curl reps performed to failure and trained a Hierarchical LSTM that outperforms a linear baseline by nearly 29 percentage points at identifying the final safe rep. The model analyses joint motion patterns such as range of motion and velocity across reps, inspired by Remaining Useful Life (RUL) prediction from engineering.
 
-<a href="/curl/towards-safer-strength-training.pdf" className="w-full bg-card rounded-lg group grid sm:grid-cols-2 grid-cols-1 h-20 relative my-20 cursor-pointer text-primary" target="_blank"> 
+<a href="/curl/towards-safer-strength-training.pdf" className="w-full bg-card rounded-lg group grid sm:grid-cols-2 grid-cols-1 h-20 relative my-20 cursor-pointer text-primary" target="_blank">
   <div className="relative col-span-1 h-32 overflow-hidden -translate-y-12">
     <Image src="/mlp-3.jpg" alt="" width={110} height={100} className='absolute bottom-0 left-[45%] -translate-x-1/5 border-card border rounded-sm translate-y-16 rotate-12 group-hover:translate-y-14 group-hover:rotate-[15deg] transition-all duration-200 ease-out'/>
     <Image src="/mlp-2.jpg" alt="" width={120} height={100} className='absolute bottom-0 left-[43%] -translate-x-1/3 border-card border rounded-sm translate-y-16 rotate-3 group-hover:translate-y-14 group-hover:rotate-[6deg] transition-all duration-200 ease-out'/>
     <Image src="/mlp-1.jpg" alt="" width={130} height={100} className='absolute bottom-0 left-[38%] -translate-x-1/2 border-card border rounded-sm translate-y-16 -rotate-6 group-hover:translate-y-16 group-hover:rotate-[-8deg] transition-all duration-200 ease-out'/>
   </div>
   <div className='h-20 flex flex-col-reverse md:flex-row md:items-center absolute md:relative right-4 bottom-0'>
-    <h2 className='group-hover:underline my-2 ml-4 h-auto'>View paper ↗</h2>
+    <h2 className='group-hover:underline my-2 ml-4 h-auto'>Paper ↗</h2>
   </div>
 </a>
 
-To complement the paper, here are a few figures and videos that did not make it into the final version.
-
-The project had four main stages: record sets to failure, extract pose from video, segment the motion into individual reps, and train a sequential model to estimate how close each rep is to failure.
-
-Our approach treats rep failure as a boundary detection problem. We reframe it through the lens of Remaining Useful Life (RUL) prediction, adapting pose-based LSTMs to identify subtle biomechanical cues that precede failure.
-
-{/* I couldn't be fucked to sync them manually or combine the two videos in DaVinci Resolve */}
-<SyncedVideos
-  mainVideoSrc="/curl/with-overlay.mp4"
-  syncedVideoSrc="/curl/angle-graph.mp4"
-/>
-
-We first run a pose estimation model on the video to extract the elbow angle over time.
-
-<Spacing />
-
-We then smooth the elbow angle signal to remove noise and identify the points that define the start and end of each rep.
-
-<video 
-  src="/curl/adjusting-curves.mov" 
-  className="w-full h-full object-cover"   
-  controls={false}
-  autoPlay
-  muted
-  loop
-  playsInline 
-/>
-
-While tuning the <Latex children={"$\\sigma$"} /> parameter did not produce fully reliable results, especially for sets with long pauses or irregular reps, a rule-based approach worked well in practice.
-
-<Spacing />
-
-To get participants to perform the reps, we used *highly sophisticated* marketing techniques.
-
-<Image src="/curl/poster.png" alt="Poster used to recruit participants for the study" width={1000} height={1000} className="w-2/3 m-auto rounded-sm h-full object-cover" />
-
-*(In the small print, we explain that each set of reps counts as a ticket in a £40 prize draw, and that more sets mean more tickets.)*
-
-<Spacing />
+<h2 className="mt-12 mb-4 text-base font-medium">1. Recording sets to failure</h2>
 
 One of the most difficult parts of the project was not the model itself, but building the dataset. Unlike many student ML projects, there was no suitable public dataset waiting for us. We needed videos of people performing consistent biceps curl sets all the way to failure, recorded cleanly enough for pose estimation to work reliably.
 
 We also needed ethics approval before collecting data from participants, which took longer than we expected and compressed the project timeline quite a bit. By the time everything was approved, the amount of time left to collect data, build the pipeline, train the model, and write the paper was suddenly much smaller than planned.
 
+To get participants to perform the reps, we used *highly sophisticated* marketing techniques.
+
+<Image src="/curl/poster.png" alt="Poster used to recruit participants for the study" width={1000} height={1000} className="w-2/3 m-auto rounded-sm h-full object-cover" />
+
+*(The small print explained that each set to failure earned one entry in a £40 prize draw. We asked for at least five reps per set.)*
+
+<Spacing />
+
 To actually gather the data, we set up a small recording station in Appleton Tower with adjustable dumbbells, consent forms, phones for recording, and a simple process for moving people through quickly. What we expected to be a slow trickle of participants turned into queues, with some people returning multiple times throughout the day to improve their chances in the prize draw.
 
-We gathered 254 unique sets from 66 participants, totalling 3,272 reps. This was a sizeable dataset, though still small compared to typical benchmarks in the literature.
+[The winner did exactly one set.](https://caterina.codes/posts/bicepcurl-post)
 
-<video 
-  src="/curl/grid.mp4" 
-  className="w-full h-full object-cover"   
-  controls={false}
-  autoPlay
-  muted
-  loop
-  playsInline 
-/>
+We recorded 66 participants doing 3,272 reps. Our paper lists 254 sets. The 252 processed recordings we still have account for all 3,272 reps, so we used those for the graph below.
 
-The grid shows a small subset of reps from different sets, alongside the features extracted from them.
+<Distribution />
 
-What followed was a large amount of iteration on deep learning approaches to improve performance. We also developed a linear baseline using the same features for comparison, which gave us a clearer sense of how much value the sequential model was actually adding.
+The most common set length was 13 reps. Despite the five-rep minimum we’d asked for, 12 sets in the processed data contained just three or four complete reps. By the end of rep three, one participant was done and another still had 34 to go.
+
+<h2 className="mt-12 mb-4 text-base font-medium">2. Extracting pose from video</h2>
+
+We used MediaPipe Pose to track the participant’s shoulder, elbow and wrist in each frame. Those three points gave us the elbow angle without needing to feed the images themselves into our model.
+
+<PoseGrid />
+
+These are 24 curls from 24 different recordings. Each one is scaled to fit the same space and played over the same length of time. The dotted path traces the wrist.
+
+<h2 className="mt-12 mb-4 text-base font-medium">3. Splitting each set into reps</h2>
+
+The third curl in the video looks like one smooth movement. Zoom in on the end of it and the estimated elbow angle changes direction several times in half a second. Which frame marks the end of the rep?
+
+<Smoothing />
+
+We used a Gaussian filter to average each frame’s angle with those of nearby frames. A larger <Latex children={"$\\sigma$"} /> gives more weight to frames further away. With <Latex children={"$\\sigma = 6$"} /> frames, the little dips merge into one. We marked the end of rep three at 9.77 seconds, where the smoothed angle is largest.
+
+We checked the cuts by hand, particularly around long pauses.
+
+Of the 187 sets with at least eight reps, 182 had a longer last rep than the eighth from last. Each bar below is one set. The median difference was 2.5 seconds, including any pauses between reps.
+
+<DurationChange />
+
+<h2 className="mt-12 mb-4 text-base font-medium">4. Training the model to predict reps left</h2>
+
+We borrowed the idea of Remaining Useful Life (RUL) from engineering. In [NASA’s work on aircraft engines](https://c3.ndc.nasa.gov/dashlink/static/media/publication/2008_IEEEPHM_CMAPPSDamagePropagation.pdf), for example, the task is to estimate how many operating cycles a simulated engine has left before it fails. We counted down in reps instead.
+
+We take three consecutive curls and sample each one at 20 evenly spaced points.
+
+<Architecture />
+
+Each column in a grid is one of those points. Reading down it gives you the <Latex children={"$x$"} /> and <Latex children={"$y$"} /> positions of the elbow and wrist, the speed of each joint and how far the elbow is bent.
+
+The first LSTM reads each grid from left to right and produces a summary of that rep. A second LSTM reads the three summaries in order, and we use its final output to estimate how many reps are left. When the participant finishes the fourth curl, the window moves from reps 1, 2 and 3 to reps 2, 3 and 4. Reps 2 and 3 move one place to the left, and rep 4 comes in on the right.
+
+One of our early LSTMs sampled each curl at ten points and answered a yes-or-no question. Was the third rep in the window the last one? We also tried a hidden Markov model with two states. Once it decided a set had reached failure, it couldn’t change its mind.
+
+Predicting a number gave us a way to distinguish being one rep early from being five reps early. We compared the hierarchical LSTM with a linear regression using the same underlying features.
+
+The two graphs below answer slightly different questions. When someone had just completed their last rep, did we spot it? And when they still had at least two reps left, did we manage to avoid telling them to stop?
+
+<Results />
+
+We identified the last rep 65.08% of the time, compared with 36.52% for linear regression. We also gave fewer premature warnings. That still means we missed roughly one in three final reps.
 
 The final model showed encouraging signal, but the dataset size still imposed a clear ceiling on performance. If we were to continue this work, the next steps would be collecting more data, improving consistency in capture conditions, and expanding beyond biceps curls to exercises where rep failure has more serious safety implications.
 
-Even so, the project answered the question we started with: there is enough signal in human motion to make rep failure prediction plausible!
+<h2 className="mt-12 mb-4 text-base font-medium">Replaying the experiment</h2>
+
+The two sets of weights we found were from an earlier model. We trained the hierarchical LSTM again using the saved data split. This run identified 23 of the 79 final reps in the test set (29%), well below the result in the paper.
+
+Here are two sets the model didn’t train on. We’ve reconstructed the movement from the tracked joints and sped it up four times. Each point compares the prediction after a completed curl with how many more curls the participant actually finished.
+
+<TestSets />
+
+An estimate below one counted as a warning. On the last curl of set A, the model still gave the participant 1.2 reps, so it missed the warning. In set B the estimate dropped to 0.5 on the last curl, just in time.
+
+<a className="text-sm underline underline-offset-4" href="/curl/towards-safer-strength-training.pdf" target="_blank" rel="noopener">Read the full paper (PDF) ↗</a>
