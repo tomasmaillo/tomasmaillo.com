@@ -7,13 +7,16 @@ import {
   World,
 } from '@dimforge/rapier3d-compat'
 import { Object3D, Vector3 } from 'three'
+import type { Destination } from './arrangement'
 
 export const physicsReady = init()
 
 // The 1000 × 500 drawing spans ten by five metres in the simulation.
 const SCALE = 100
 
-export function createTable(items: { model: Object3D; reference: string }[]) {
+export function createTable(
+  items: { model: Object3D; reference: string; destination: Destination }[],
+) {
   const world = new World({ x: 0, y: 0, z: -18 })
   world.createCollider(
     ColliderDesc.cuboid(5, 2.5, 0.1).setTranslation(0, 0, -0.1),
@@ -28,7 +31,7 @@ export function createTable(items: { model: Object3D; reference: string }[]) {
     )
   }
 
-  const pieces = items.map(({ model, reference }) => {
+  const pieces = items.map(({ model, reference, destination }) => {
     const { x, y, z } = model.position
     const body = world.createRigidBody(
       RigidBodyDesc.dynamic()
@@ -47,7 +50,7 @@ export function createTable(items: { model: Object3D; reference: string }[]) {
       : ColliderDesc.ball(size / 2).setTranslation(0, 0, size / 2)
     world.createCollider(shape.setFriction(0.65).setRestitution(0.28), body)
     body.sleep()
-    return { body, model, reference }
+    return { body, model, reference, destination }
   })
   world.updateSceneQueries()
 

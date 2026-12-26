@@ -12,7 +12,12 @@ export function moveObjects(
   signal: AbortSignal,
 ) {
   const { world, pieces, pick, sync } = table
-  const { show, reposition } = objectLabels(canvas, tooltip, pieces, signal)
+  const { show, reposition, leave, canOpen, preview, link } = objectLabels(
+    canvas,
+    tooltip,
+    pieces,
+    signal,
+  )
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   const pointer = new Vector3()
   const offset = new Vector3()
@@ -21,6 +26,7 @@ export function moveObjects(
   let held: Piece | undefined
   let hovered: Piece | undefined
   let dragging = false
+  let openOnRelease = false
   let frame = 0
   let last = 0
 
@@ -74,7 +80,8 @@ export function moveObjects(
     event.preventDefault()
     point(event)
     held = pick(pointer)
-    if (!held) return
+    if (!held) return show()
+    openOnRelease = canOpen(held)
     start.copy(pointer)
     offset.copy(held.body.worldCom()).sub(pointer)
     canvas.setPointerCapture(event.pointerId)
@@ -97,7 +104,8 @@ export function moveObjects(
 
     const hit = pick(pointer)
     canvas.style.cursor = hit ? 'grab' : ''
-    show(hit)
+    if (hit) show(hit)
+    else if (hovered) leave()
 
     // Only a brisk sweep off a piece nudges it. Hovering to read leaves it still.
     const { movementX: dx, movementY: dy } = event
@@ -120,7 +128,8 @@ export function moveObjects(
   const release = (event: Event) => {
     if (!held) return
     if (!dragging && event.type === 'pointerup') {
-      show(held)
+      if (openOnRelease && canOpen(held)) link.click()
+      else preview(held)
     } else if (dragging && reduced.matches) {
       held.body.setLinvel({ x: 0, y: 0, z: 0 }, true)
       held.body.setAngvel({ x: 0, y: 0, z: 0 }, true)
@@ -128,7 +137,8 @@ export function moveObjects(
       // Include the last movement even if the flick ended between frames.
       pull(held)
     }
-    held = hovered = undefined
+    hovered = !dragging && event.type === 'pointerup' ? held : undefined
+    held = undefined
     dragging = false
     canvas.style.cursor = ''
   }
@@ -139,7 +149,12 @@ export function moveObjects(
     'pointerleave',
     (event) => {
       hovered = undefined
-      if (event.pointerType !== 'touch') show()
+      if (
+        event.pointerType !== 'touch' &&
+        event.relatedTarget !== tooltip &&
+        !tooltip.contains(event.relatedTarget as Node | null)
+      )
+        leave()
     },
     { signal },
   )

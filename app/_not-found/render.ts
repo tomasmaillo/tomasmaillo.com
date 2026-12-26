@@ -73,17 +73,19 @@ export async function render(
   const floor = tabletop()
   scene.add(sun, fill, floor)
 
-  const items = arrangement.map(([name, x, y, height, angle, reference]) => {
-    const item = models.scene.getObjectByName(name)!
-    item.traverse((part) => {
-      part.castShadow = part.receiveShadow = true
-    })
-    item.scale.setScalar(height)
-    item.position.set(x - 500, 250 - y, 0.35)
-    item.rotation.z = -(angle * Math.PI) / 180
-    scene.add(item)
-    return { model: item, reference }
-  })
+  const items = arrangement.map(
+    ([name, x, y, height, angle, reference, destination]) => {
+      const item = models.scene.getObjectByName(name)!
+      item.traverse((part) => {
+        part.castShadow = part.receiveShadow = true
+      })
+      item.scale.setScalar(height)
+      item.position.set(x - 500, 250 - y, 0.35)
+      item.rotation.z = -(angle * Math.PI) / 180
+      scene.add(item)
+      return { model: item, reference, destination }
+    },
+  )
   const draw = () => renderer.render(scene, camera)
   const resize = () => {
     const width = Math.max(1200, canvas.clientWidth * 2)
