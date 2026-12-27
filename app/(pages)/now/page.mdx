@@ -1,8 +1,10 @@
 import BackLink from '@/components/BackLink'
 import Spacing from '@/components/Spacing'
+import MinuteWall from './MinuteWall'
 import NowReminderToast from './NowReminderToast'
 import NowMediaScroller from './NowMediaScroller'
 import NowUpdate from './NowUpdate'
+import NowVideo from './NowVideo'
 import PostTitle from '@/components/PostTitle'
 import ClockIcon from '@/public/pixel-arts/clock.svg'
 
@@ -22,6 +24,51 @@ export const metadata = {
 <div className="text-sm text-muted-foreground p-4 mx-[-0.5rem]">
   <p>This is a [/now](https://nownownow.com/about) page: a small, current snapshot of what has my attention. Less polished than a blog post, more alive than an about page.</p>
 </div>
+
+<NowUpdate date="2026-12-27" location="Spain">
+
+I’m back in Spain for the holidays. I feel like I always write these when I’m in Spain.
+
+## Raster
+
+Last time I wrote about Raster, I was wondering whether to swap the knob on the LED screen for a touch sensor.
+
+It now has two knobs.
+
+<div className="grid grid-cols-[4fr_5fr] gap-3">
+  <NowVideo file="spain-2026/raster-stars" width={432} height={768} aria-label="Stars moving across the wall-mounted Raster LED screen" className="h-auto w-full rounded-sm" />
+  <NowVideo file="spain-2026/raster-dials" width={540} height={768} aria-label="White contour lines moving above Raster’s two silver knobs" className="h-auto w-full rounded-sm" />
+</div>
+
+Raster now has [its own website](https://raster.tomasmaillo.com), and I’ve started posting videos of it on Pinterest.
+
+## Minute Wall
+
+Whilst working on Raster, I had an idea for an animation. What if all the pixels lit up at midnight and one faded out every minute, sort of like a clock? By the end of the day there’d be none left.
+
+I liked the idea so much I thought it deserved its own product. A clock that does just that.
+
+I’ve designed a board with 1,440 amber LEDs, one for each minute of the day. I’m calling it Minute Wall, although I might change the name.
+
+<MinuteWall />
+
+Funnily enough, I’m leaning towards making the spin-off first. Minute Wall fits in a much smaller box and should be easier to manufacture and ship. There’s a bit of soldering to do, but it’s all one piece. No 3D printing, nothing to screw together and no knobs.
+
+I’m doubling down on getting both made. Hopefully I can take what I learn from making Minute Wall and build a better Raster. My best guess for when I’ll have both ready is spring 2027.
+
+## This website
+
+I’ve replaced the game of Snake on my [404 page](/404) with 24 little objects that relate to my projects and experience. One of them is a watch. Have a guess what time it’s stuck on.
+
+The dumbbell links to [my post about biceps curls](/curl), which I thought could do with a bit of work. I’ve synced the video with a graph of the lifter’s elbow angle.
+
+## Reading
+
+I’m reading *Wayward Pines* by Blake Crouch. Pretty good! It’s not my favourite of his, but I think he’s becoming my favourite author.
+
+<br />
+
+</NowUpdate>
 
 <NowUpdate date="2026-08-14" location="Andrín, Asturias, Spain">
 
@@ -43,10 +90,10 @@ I took a little break from working on the screen after a period of crunch at wor
 - I have made more cool animations:
 
 <NowMediaScroller>
-  <video src="/now/andrin-2026/led-waves.mp4" autoPlay loop muted playsInline preload="metadata" aria-label="Blue waves moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
-  <video src="/now/andrin-2026/led-ribbons.mp4" autoPlay loop muted playsInline preload="metadata" aria-label="Colourful ribbons moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
-  <video src="/now/andrin-2026/led-countdown.mp4" autoPlay loop muted playsInline preload="metadata" aria-label="Colourful countdown on the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
-  <video src="/now/andrin-2026/led-blocks.mp4" autoPlay loop muted playsInline preload="metadata" aria-label="Colourful blocks moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
+  <NowVideo file="andrin-2026/led-waves" width={256} height={1032} aria-label="Blue waves moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
+  <NowVideo file="andrin-2026/led-ribbons" width={256} height={1030} aria-label="Colourful ribbons moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
+  <NowVideo file="andrin-2026/led-countdown" width={256} height={1030} aria-label="Colourful countdown on the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
+  <NowVideo file="andrin-2026/led-blocks" width={256} height={1026} aria-label="Colourful blocks moving across the LED screen" className="h-auto w-28 shrink-0 rounded-sm sm:w-32" />
 </NowMediaScroller>
 
 ## Timeline
@@ -86,8 +133,8 @@ At the moment I am designing a 3D printed case for the back of the screen and ad
 If you might want one or you have experience that could be helpful, please get in touch!
 
 <div className="grid grid-cols-2 gap-4 w-full">
-  <video src="/now/screen-fish.mov" autoPlay loop muted playsInline className="w-full h-full object-contain rounded-sm" />
-  <video src="/now/screen-terrain.mov" autoPlay loop muted playsInline className="w-full h-full object-contain rounded-sm" />
+  <NowVideo file="screen-fish" width={540} height={960} aria-label="Fish swimming across the LED screen" className="h-auto w-full rounded-sm" />
+  <NowVideo file="screen-terrain" width={540} height={960} aria-label="Moving terrain on the LED screen" className="h-auto w-full rounded-sm" />
 </div>
 
 ## Reading and watching
