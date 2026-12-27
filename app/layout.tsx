@@ -6,11 +6,11 @@ import localFont from 'next/font/local'
 import { Toaster } from '@/components/ui/sonner'
 import StartupConsoleLog from '@/components/StartupConsoleLog'
 import { ThemeProvider } from 'next-themes'
-import Fall from '@/components/Fall'
 import { VercelSpeedInsights } from '@/lib/speed-insights'
 import { VercelAnalytics } from '@/lib/analytics'
 import { PostHogProvider } from './providers'
 import ReducedMotionMedia from '@/components/ReducedMotionMedia'
+import Snowfall from '@/components/Snowfall'
 import { HomeSectionProvider } from '@/components/HomeSectionProvider'
 
 const fontSans = FontSans({
@@ -86,8 +86,8 @@ export default function RootLayout({
           fontSans.variable,
           editorialNew.variable,
         )}>
-        <Fall />
         <ReducedMotionMedia />
+        <Snowfall />
         <PostHogProvider>
           <ThemeProvider defaultTheme="system" enableSystem>
             <HomeSectionProvider>{children}</HomeSectionProvider>

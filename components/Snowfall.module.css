@@ -1,0 +1,46 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  color: #819ab9;
+  animation: arrive 2s ease-out;
+}
+
+:global([data-theme='dark']) .snow {
+  color: #eff6ff;
+}
+
+.snow span {
+  position: absolute;
+  top: -6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: fall linear infinite, drift ease-in-out infinite alternate;
+}
+
+@keyframes arrive {
+  from { opacity: 0; }
+}
+
+@keyframes fall {
+  to { transform: translateY(calc(100lvh + 12px)); }
+}
+
+@keyframes drift {
+  from { translate: calc(-1 * var(--drift)) 0; }
+  to { translate: var(--drift) 0; }
+}
+
+@media (max-width: 640px) {
+  .snow span:nth-child(n + 19) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
