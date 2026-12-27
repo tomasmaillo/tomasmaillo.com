@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { observe } from 'react-intersection-observer'
 import { PIXEL_SIZE, renderAuroraPixels } from '@/lib/aurora'
 
 const FRAME_INTERVAL = 1000 / 24
@@ -16,6 +17,7 @@ const DitheredAurora = () => {
     if (!context) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
     let animationFrame = 0
     let lastFrame = 0
     let width = 0
@@ -79,6 +81,7 @@ const DitheredAurora = () => {
     }
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (!visible) return
       const bounds = canvas.getBoundingClientRect()
       const wasPointerNear = pointerIsNear
       pointerIsNear =
@@ -116,7 +119,7 @@ const DitheredAurora = () => {
     }
 
     const handleResize = () => {
-      if (!resize()) return
+      if (!resize() || !visible) return
 
       const time = reducedMotion.matches ? 0 : performance.now()
       render(time)
@@ -126,8 +129,9 @@ const DitheredAurora = () => {
       }
     }
 
-    const handleMotionPreferenceChange = () => {
+    const updateAnimation = () => {
       cancelAnimationFrame(animationFrame)
+      if (!visible) return
 
       if (reducedMotion.matches) {
         render(0)
@@ -140,20 +144,21 @@ const DitheredAurora = () => {
 
     const resizeObserver = new ResizeObserver(handleResize)
     resizeObserver.observe(canvas)
-    reducedMotion.addEventListener('change', handleMotionPreferenceChange)
+    resize()
+    const unobserve = observe(canvas, (inView) => {
+      visible = inView
+      updateAnimation()
+    })
+    reducedMotion.addEventListener('change', updateAnimation)
     window.addEventListener('pointermove', handlePointerMove, {
       passive: true,
     })
-    handleResize()
-
-    if (!reducedMotion.matches) {
-      animationFrame = requestAnimationFrame(animate)
-    }
 
     return () => {
       cancelAnimationFrame(animationFrame)
+      unobserve()
       resizeObserver.disconnect()
-      reducedMotion.removeEventListener('change', handleMotionPreferenceChange)
+      reducedMotion.removeEventListener('change', updateAnimation)
       window.removeEventListener('pointermove', handlePointerMove)
     }
   }, [])
