@@ -3,7 +3,6 @@ import Avatar, { Person } from '@/components/ui/avatar'
 import Image from 'next/image'
 import Spacing from '@/components/Spacing'
 import PostTitle from '@/components/PostTitle'
-import VibeCheckIcon from '@/public/pixel-arts/vibe-check.svg'
 
 export const metadata = {
   title: 'Vibe-Check - Tomas Maillo',
@@ -13,13 +12,13 @@ export const metadata = {
 <BackLink />
 <Spacing lines={2} />
 
-<PostTitle Icon={VibeCheckIcon}>Vibe-Check</PostTitle>
+<PostTitle slug="vibe-check" />
 
 Co-built with <Avatar person={Person.StanFlint} />, vibe-check is a Chrome extension and website that helps make presentations more interactive. Users can *react* and *comment* on presentations in real time, while presenters can see live statistics on the overall *vibe* of the room.
 
 After a successful summer of development in 2023, we released the Chrome extension, opened beta testing, and carried out user testing.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <video 
     src="/vc-room.mov" 
     width={450} 
@@ -48,19 +47,19 @@ Following that conversation, along with <Avatar person={Person.PaulinaGerchuk} /
 
 With only 24 hours to build a proof-of-concept demo, we focused on the core features. Here's where we got to:
 
-<div className="relative w-full bg-card rounded-lg my-6 p-4">
-  <Image src="/vc-htb.webp" alt="Screenshot of Chrome tab showing the vibe-check website. Large vibe check logo on the left and a QR code on the right. Real-time reactions are visible on the bottom right." width={1990} height={2000} className="object-contain w-full h-64 bg-card rounded-lg" draggable={false}/>
+<div className="relative w-full my-6 p-4">
+  <Image src="/vc-htb.webp" alt="Screenshot of Chrome tab showing the vibe-check website. Large vibe check logo on the left and a QR code on the right. Real-time reactions are visible on the bottom right." width={1990} height={2000} className="object-contain w-full h-64 rounded-lg" draggable={false}/>
   <p className="text-xs opacity-50 text-center m-0 mt-2">During our demo, judges could scan the QR code and open the client on their devices. As we presented, they could react and comment in real time.</p>
 </div>
 
-<div className="relative w-full h-96 bg-card rounded-lg flex flex-col justify-center items-center p-12 my-6">
+<div className="relative w-full h-96 flex flex-col justify-center items-center p-12 my-6">
   <Image src="/vc-htb-phone.png" alt="Vibe-Check audience interface with reaction and comment controls" width={150} height={100} className="rounded-lg border-border border" />
   <p className="text-xs opacity-50 text-center m-0 mt-2">The audience can react and comment.</p>
 </div>
 
 The hackathon was a success. While we won several smaller prizes, the best outcome was receiving direct feedback from heads of school and lecturers. They saw the potential of the system and wanted it developed further.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <video 
     src="/vc-hackathon.mp4" 
     width={450} 
@@ -80,8 +79,8 @@ By the end of March 2023, <Avatar person={Person.StanFlint} /> and I decided to 
 
 We planned to showcase our progress and partner with lecturers in September 2023, the start of the next academic year.
 
-<div className="relative w-full bg-card rounded-lg my-6 p-4">
-  <Image src="/vc-dash.webp" alt="Vibe-Check presenter dashboard with a room code, QR code and live audience activity" width={1990} height={2000} className="object-contain w-full h-64 bg-card rounded-lg" draggable={false}/>
+<div className="relative w-full my-6 p-4">
+  <Image src="/vc-dash.webp" alt="Vibe-Check presenter dashboard with a room code, QR code and live audience activity" width={1990} height={2000} className="object-contain w-full h-64 rounded-lg" draggable={false}/>
   <p className="text-xs opacity-50 text-center m-0 mt-2">Presenter dashboard, mid-summer 2023</p>
 </div>
 
@@ -124,7 +123,7 @@ The pitch was awkward. I clearly remember the professor tilting his head and say
 
 I don't blame him. The system needed to be much simpler to understand if we wanted adoption, especially in academic settings.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <video 
     src="/vc-comment.mp4" 
     width={450} 
@@ -142,7 +141,7 @@ I experimented with dozens of variations of layouts, feedback systems, and anima
 
 Where should comments appear? What happens if users want to click something underneath? What if they switch tabs? What if the host website leaks its CSS into the overlay?
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <video 
     src="/vc-sync2.mp4" 
     width={450} 
@@ -164,7 +163,7 @@ Part of understanding the *vibe* of the room is seeing what people are reacting 
 
 The idea was to build a `/stats` page that could be opened on a separate screen and track feedback live throughout the presentation.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <video 
     src="/vc-stats.mp4" 
     width={450} 

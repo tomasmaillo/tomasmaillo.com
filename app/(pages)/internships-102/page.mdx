@@ -1,12 +1,6 @@
 import BackLink from '@/components/BackLink'
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel'
-import { CarouselImage } from '@/components/Projects/Projects'
+import Image from 'next/image'
 import PostTitle from '@/components/PostTitle'
-import MugIcon from '@/public/pixel-arts/mug.svg'
 
 export const metadata = {
   title: 'Internships 102 - Tomas Maillo',
@@ -17,32 +11,31 @@ export const metadata = {
 <br />
 <br />
 
-<PostTitle Icon={MugIcon}>Internships 102...</PostTitle>
+<PostTitle slug="internships-102" />
 
 _...or rather, things I wish I knew before I started applying_
 
 I'm probably not the most qualified person to write about this, as I'm only just starting my career. Still, for some reason, I've been asked multiple times to share my experiences with applying for internships, interviewing, and landing jobs. I've given a few talks on this topic and spoken with countless people about it, so I thought I'd finally write my thoughts down.
 
-<Carousel>
-  <CarouselContent>
-    {Array.from({ length: 8 }).map((_, index) => (
-      <CarouselItem key={index}>
-        <CarouselImage
-          src={`/posts/internships-102/internships-102-${index + 1}.webp`}
-          alt={`Slide ${index + 1} from the Internships 102 presentation`}
-          className="p-8"
-          priority
-        />
-      </CarouselItem>
-    ))}
-  </CarouselContent>
-</Carousel>
+<div className="wide-scroll flex gap-3 snap-x snap-mandatory" role="region" aria-label="Internships 102 presentation" tabIndex={0}>
+  {Array.from({ length: 8 }, (_, index) => (
+    <Image
+      key={index}
+      src={`/posts/internships-102/internships-102-${index + 1}.webp`}
+      alt={`Slide ${index + 1} from the Internships 102 presentation`}
+      width={5760}
+      height={3240}
+      sizes="(max-width: 767px) calc(100vw - 32px), 544px"
+      className="w-full h-auto shrink-0 snap-center"
+    />
+  ))}
+</div>
 
 While I haven't interned at every big tech company, I've had my fair share of experiences and conversations with people who have.
 
 Instead of repeating advice you've probably heard a thousand times, I'll share the things I genuinely wish I'd known earlier: the kind that would have saved me time and helped me avoid missed opportunities.
 
-<div className="bg-card rounded-lg py-3 px-4">
+<div className="py-3 px-4">
   <p className="text-sm m-0 p-0">While I won't cover the basics here, you should still focus on creating a professional CV, writing tailored cover letters, practising LeetCode, building projects, attending hackathons, preparing answers for behavioural questions, {Array.from("gathering experience, networking, doing mock interviews").map((char, index, array) => ( <span key={index} style={{fontSize: `${Math.max(14 - (index * 0.2), 0)}px`}}>{char}</span>))} ...</p>
 </div>
 

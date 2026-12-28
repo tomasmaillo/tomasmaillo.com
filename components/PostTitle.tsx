@@ -1,16 +1,8 @@
-import type { FC, SVGProps } from 'react'
+import { posts, type ArticleSlug } from './Articles/posts'
 
-const PostTitle = ({
-  children,
-  Icon,
-}: {
-  children: React.ReactNode
-  Icon: FC<SVGProps<SVGSVGElement>>
-}) => (
-  <h1 className="my-4 flex items-center gap-3 font-sans text-3xl">
-    <Icon className="h-10 w-10 shrink-0 fill-current text-foreground overflow-visible" />
-    <span>{children}</span>
-  </h1>
-)
+type Props = { slug: ArticleSlug; children?: never } | { slug?: never; children: React.ReactNode }
 
-export default PostTitle
+export default function PostTitle({ children, slug }: Props) {
+  const title = <h1 className="my-4 font-sans text-3xl">{slug ? posts[slug].title : children}</h1>
+  return slug ? <header>{title}</header> : title
+}

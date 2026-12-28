@@ -1,28 +1,21 @@
 'use client'
 
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-type HomeSection = 'experience' | 'blog'
-
-const HomeSectionContext = createContext<{
-  section: HomeSection
-  setSection: (section: HomeSection) => void
-} | null>(null)
+const HomeSectionContext = createContext(false)
 
 export function HomeSectionProvider({ children }: { children: ReactNode }) {
-  const [section, setSection] = useState<HomeSection>('experience')
+  const [fromBlog, setFromBlog] = useState(false)
+  const pathname = usePathname()
 
-  return (
-    <HomeSectionContext.Provider value={{ section, setSection }}>
-      {children}
-    </HomeSectionContext.Provider>
-  )
+  useEffect(() => {
+    if (pathname === '/' || pathname === '/blog') setFromBlog(pathname === '/blog')
+  }, [pathname])
+
+  return <HomeSectionContext.Provider value={fromBlog}>{children}</HomeSectionContext.Provider>
 }
 
 export function useHomeSection() {
-  const context = useContext(HomeSectionContext)
-  if (!context) {
-    throw new Error('useHomeSection must be used within HomeSectionProvider')
-  }
-  return context
+  return useContext(HomeSectionContext)
 }

@@ -341,3 +341,11 @@ a:hover {
     display: none;
   }
 }
+
+.wide-scroll {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}

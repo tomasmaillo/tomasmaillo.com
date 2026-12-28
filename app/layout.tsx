@@ -10,7 +10,6 @@ import { VercelSpeedInsights } from '@/lib/speed-insights'
 import { VercelAnalytics } from '@/lib/analytics'
 import { PostHogProvider } from './providers'
 import ReducedMotionMedia from '@/components/ReducedMotionMedia'
-import Snowfall from '@/components/Snowfall'
 import { HomeSectionProvider } from '@/components/HomeSectionProvider'
 
 const fontSans = FontSans({
@@ -87,7 +86,6 @@ export default function RootLayout({
           editorialNew.variable,
         )}>
         <ReducedMotionMedia />
-        <Snowfall />
         <PostHogProvider>
           <ThemeProvider defaultTheme="system" enableSystem>
             <HomeSectionProvider>{children}</HomeSectionProvider>

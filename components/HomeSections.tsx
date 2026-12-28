@@ -1,18 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useHomeSection } from '@/components/HomeSectionProvider'
+import { usePathname, useRouter } from 'next/navigation'
 
-type HomeSectionsProps = {
-  experience: ReactNode
-  blog: ReactNode
-}
-
-export default function HomeSections({
-  experience,
-  blog,
-}: HomeSectionsProps) {
-  const { section, setSection } = useHomeSection()
+export default function HomeSections({ children }: { children: ReactNode }) {
+  const router = useRouter()
+  const section = usePathname() === '/' ? 'experience' : 'blog'
   const sectionRef = useRef<HTMLDivElement>(null)
   const scrollFrame = useRef(0)
   const [isSticky, setIsSticky] = useState(false)
@@ -71,10 +64,10 @@ export default function HomeSections({
               }
               scrollToStart(() => {
                 setHasSwitched(true)
-                setSection(item)
+                router.push(item === 'blog' ? '/blog' : '/', { scroll: false })
               })
             }}
-            className={`rounded-md px-3 py-1.5 text-sm capitalize sm:px-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`rounded-md px-2 py-1.5 text-sm capitalize min-[340px]:px-3 sm:px-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               section === item ? 'bg-background text-foreground shadow-sm' : 'text-muted hover:text-foreground'
             }`}>
             {item}
@@ -82,7 +75,7 @@ export default function HomeSections({
         ))}
       </div>
       <div key={section} className={hasSwitched ? 'motion-safe:animate-section-reveal' : undefined}>
-        {section === 'experience' ? experience : blog}
+        {children}
       </div>
     </div>
   )

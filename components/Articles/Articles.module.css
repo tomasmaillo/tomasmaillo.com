@@ -1,0 +1,25 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: .375rem 1rem;
+  color: inherit;
+}
+
+.row:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row:hover h2, .row:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.row p {
+  grid-column: 1 / -1;
+}
+
+.row time, .row p {
+  color: hsl(var(--muted));
+}

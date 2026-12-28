@@ -1,8 +1,8 @@
+import FanDiagram from '@/public/zf-diagram.svg'
 import BackLink from '@/components/BackLink'
 import Image from 'next/image'
 import Spacing from '@/components/Spacing'
 import PostTitle from '@/components/PostTitle'
-import FanIcon from '@/public/pixel-arts/fan.svg'
 
 export const metadata = {
   title: 'Zephyr Fan App - Tomas Maillo',
@@ -12,13 +12,13 @@ export const metadata = {
 <BackLink />
 <Spacing lines={2} />
 
-<PostTitle Icon={FanIcon}>App: Zephyr Fan</PostTitle>
+<PostTitle slug="zephyr-fan-app" />
 
 An autonomous smart fan that tracks people and can be controlled with hand gestures. The system uses computer vision to rotate towards users and interpret gestures for speed and mode control, with a real-time app interface to monitor and override behaviour.
 
 Built with React Native, TypeScript, Expo, Three.js and WebSockets.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <div className="relative w-full h-96 flex justify-center items-center">
     <video src="/my-video.mp4" width={159} height={100} autoPlay muted loop playsInline className="rounded-lg" />
     <Image src="/phone.png" alt="" width={190} height={100} className="absolute rounded" draggable={false}/>
@@ -40,8 +40,8 @@ We quickly converged on a system that could:
 - Provide a companion app and website for manual control
 - Use WebSockets for real-time, two-way communication
 
-<div className="relative w-full bg-card rounded-lg my-6 p-4">
-  <Image src="/zephyr-day-0.png" alt="Hand-drawn sketch of a fan with movement, camera, and control features" width={1990} height={2000} className="object-contain w-full h-64 bg-card rounded-lg" draggable={false}/>
+<div className="relative w-full my-6 p-4">
+  <Image src="/zephyr-day-0.png" alt="Hand-drawn sketch of a fan with movement, camera, and control features" width={1990} height={2000} className="object-contain w-full h-64 rounded-lg dark:invert" draggable={false}/>
   <p className="text-xs opacity-50 text-center m-0 mt-2">Day 0: Sketch of the fan's capabilities. Direction, power and mode controlled via gestures and app.</p>
 </div>
 
@@ -52,10 +52,10 @@ Because the system would be demoed live, we also needed:
 
 Looking back, focusing on the demo experience from day one was one of our best decisions. It gave us a clear north star: build something that feels convincing in a live setting. It meant judges could interact with the system instantly from their own devices, rather than watching a passive demo.
 
-<div className="relative w-full bg-card rounded-lg my-6 p-4">
-  <Image src="/zf-diagram.svg" alt="Zephyr Fan architecture connecting the mobile app, web interface, WebSocket server, Raspberry Pi and fan hardware" width={1990} height={2000} className="object-contain w-full bg-card rounded-lg" draggable={false}/>
-  <p className="text-xs opacity-50 text-center m-0 mt-2">Overview of the system architecture</p>
-</div>
+<figure className="relative left-1/2 my-10 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2">
+  <FanDiagram role="img" aria-label="The React Native app communicates with a Raspberry Pi 4, which processes camera input and controls three fan motors." className="w-full h-auto" />
+  <figcaption className="mt-3 text-center text-xs text-muted">Overview of the system architecture</figcaption>
+</figure>
 
 I focused on:
 - Designing and building the app and website
@@ -70,14 +70,13 @@ Next, I'll cover some of the more interesting parts of the design and developmen
 
 As a challenge, and to aim for a more premium feel, I decided to include a fully interactive 3D model of the fan in the app. This follows a pattern seen in higher-end IoT apps, where the device is represented visually.
 
-<div className="relative w-full bg-card rounded-lg my-6 p-4">
-  <Image src="/zf-design.webp" alt="Design comparison between premium IoT control apps and the Zephyr Fan interface" width={1990} height={2000} className="object-contain w-full h-64 bg-card rounded-lg" draggable={false}/>
-  <p className="text-xs opacity-50 text-center m-0 mt-2">Design inspiration</p>
+<div className="relative w-full my-6 p-4">
+  <Image src="/zf-design.webp" alt="Design comparison between premium IoT control apps and the Zephyr Fan interface" width={1990} height={2000} className="object-contain w-full h-64 rounded-lg" draggable={false}/>
 </div> 
 
 Committing to a real 3D model, rather than a static render, meant the UI could reflect the system state directly. The goal was for the model to be a 1:1 representation of the physical fan. For example, the speed of the blades visually matches the actual fan speed, and removing the blade cage makes the motion easier to see.
 
-<div className="w-full h-auto bg-card rounded-lg flex flex-col justify-center items-center p-2 my-6 ">
+<div className="w-full h-auto flex flex-col justify-center items-center p-2 my-6 ">
   <div className="relative w-full h-96 flex justify-center items-center">
     <video src="/z-stripped.mp4" width={159} height={100} autoPlay muted loop playsInline className="rounded-lg" />
     <Image src="/phone.png" alt="" width={190} height={100} className="absolute rounded" draggable={false}/>
