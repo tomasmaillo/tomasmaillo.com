@@ -73,10 +73,10 @@ export default function BucketList() {
       )}
       <ol className="m-0 list-none space-y-2 p-0">
         {loading ? (
-          skeletonWidths.map((width, i) => (
+          Array.from({ length: 15 }, (_, i) => (
             <li key={i} className={rowClassName} aria-hidden="true">
               <Skeleton className="h-3 w-full rounded-sm bg-foreground/10 motion-reduce:animate-none" />
-              <Skeleton className={`h-4 ${width} rounded-sm bg-foreground/10 motion-reduce:animate-none`} />
+              <Skeleton className={`h-4 ${skeletonWidths[i % skeletonWidths.length]} rounded-sm bg-foreground/10 motion-reduce:animate-none`} />
             </li>
           ))
         ) : [...items]
