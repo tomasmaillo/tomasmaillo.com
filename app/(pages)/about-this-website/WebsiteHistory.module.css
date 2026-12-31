@@ -1,0 +1,34 @@
+.backdrop,
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.backdrop {
+  background: rgb(0 0 0 / 28%);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop { animation: dim 400ms ease-out; }
+  .backdrop[data-state='closed'] { animation: clear 340ms ease-in; }
+  .viewer { animation: expand 460ms cubic-bezier(.22, 1, .36, 1); }
+  .viewer[data-state='closed'] { animation: collapse 340ms ease-in-out; }
+}
+
+@keyframes dim {
+  from { opacity: 0; }
+}
+
+@keyframes clear {
+  to { opacity: 0; }
+}
+
+@keyframes expand {
+  from { transform: var(--origin); }
+}
+
+@keyframes collapse {
+  to { transform: var(--origin); }
+}

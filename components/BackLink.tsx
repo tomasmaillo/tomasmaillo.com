@@ -31,20 +31,22 @@ const BackLink = () => {
   }, [])
 
   return (
-    <Link
-      ref={link}
-      href={fromBlog ? '/blog' : '/'}
-      onNavigate={(event) => {
-        if (fromBlog) {
-          event.preventDefault()
-          router.back()
-        }
-      }}
-      aria-label={label}
-      title={`${label} (Esc)`}
-      className="-ml-2 inline-flex h-10 w-10 items-center justify-center rounded-[0.8rem] bg-transparent text-foreground !no-underline transition-colors duration-200 hover:bg-card hover:!no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-      <ArrowLeft aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-    </Link>
+    <div className="pb-6">
+      <Link
+        ref={link}
+        href={fromBlog ? '/blog' : '/'}
+        onNavigate={(event) => {
+          if (fromBlog) {
+            event.preventDefault()
+            router.back()
+          }
+        }}
+        aria-label={label}
+        title={`${label} (Esc)`}
+        className="relative block size-5 text-foreground !no-underline outline-none before:absolute before:-left-[13.5px] before:-top-2.5 before:size-10 before:rounded-[0.8rem] before:transition-colors before:duration-200 hover:before:bg-card focus-visible:before:ring-2 focus-visible:before:ring-ring focus-visible:before:ring-offset-2 focus-visible:before:ring-offset-background">
+        <ArrowLeft aria-hidden="true" viewBox="4 0 24 24" className="relative size-5" strokeWidth={1.75} />
+      </Link>
+    </div>
   )
 }
 

@@ -1,7 +1,7 @@
+import WebsiteHistory from './WebsiteHistory'
 import BackLink from '@/components/BackLink'
 import Avatar, { Person } from '@/components/ui/avatar'
 import BalloonButton from './balloonButton'
-import Spacing from '@/components/Spacing'
 import PostTitle from '@/components/PostTitle'
 
 export const metadata = {
@@ -10,13 +10,16 @@ export const metadata = {
 }
 
 <BackLink />
-<Spacing lines={2} />
 
 <PostTitle slug="about-this-website" />
 
 Yes, the very website you are looking at right now! My portfolio website.
 
-I have re-made it about ~7 times now since 2017. It works out to once a year (ish). With every new version, I try to:
+I have re-made it about ~7 times now since 2017. It works out to once a year (ish).
+
+<WebsiteHistory />
+
+With every version, I try to:
 - Outdo the previous version
 - Showcase skills I've learned over the past year
 - List the projects I worked on
@@ -28,8 +31,6 @@ These versions have almost become a staple of my personal brand. I've even been 
 I don't know whether that's for better or worse, but it has become somewhat of a running joke.
 
 Every version is a new challenge. I usually start from a squeaky-clean new branch and spend ~4 weeks creating it. Throughout the process I look for feedback from friends and family, constantly sending them links and screenshots to get their opinions. 
-
-To explore different versions, change the year in the URL: `2024.tomasmaillo.com`
 
 ## 2024
 
